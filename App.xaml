@@ -1,0 +1,26 @@
+<Application x:Class="EyePatcher.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:EyePatcher"
+             xmlns:ui="http://schemas.modernwpf.com/2019">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ThemeResources />
+                <ui:XamlControlsResources />
+            </ResourceDictionary.MergedDictionaries>
+            <!-- Provide a fallback ButtonStyle so XAML using {StaticResource ButtonStyle} does not fail
+                 This delegates to the AccentButtonStyle provided by the merged ModernWpf theme resources. -->
+            <Style x:Key="ButtonStyle" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}" />
+
+            <!-- Provide a fallback ToggleButtonStyle so XAML using {StaticResource ToggleButtonStyle} does not fail -->
+            <Style x:Key="ToggleButtonStyle" TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}" />
+
+            <!-- Provide a fallback TextBoxStyle so XAML using {StaticResource TextBoxStyle} does not fail -->
+            <Style x:Key="TextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}" />
+
+            <CornerRadius x:Key="ControlCornerRadius">0</CornerRadius>
+            <CornerRadius x:Key="OverlayCornerRadius">0</CornerRadius>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

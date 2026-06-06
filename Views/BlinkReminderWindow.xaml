@@ -1,0 +1,41 @@
+<Window x:Class="EyePatcher.Views.BlinkReminderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Height="100" Width="450"
+        WindowStyle="None" ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="Transparent"
+        AllowsTransparency="True"
+        Topmost="True">
+    <Grid>
+        <Border x:Name="ReminderBorder" Background="#FFE8F5E9" 
+                BorderBrush="#FF4CAF50" 
+                BorderThickness="2">
+            <Border.Effect>
+                <DropShadowEffect Color="#888" BlurRadius="10" ShadowDepth="3"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="60"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <Grid Grid.Column="0" Width="40" Height="40" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Image x:Name="ResourceIcon" Width="40" Height="40"/>
+                </Grid>
+                
+                <StackPanel Grid.Column="1" Margin="10" VerticalAlignment="Center">
+                    <TextBlock x:Name="MessageText" 
+                               FontSize="16" 
+                               FontWeight="Bold" 
+                               Foreground="#2E7D32"
+                               TextWrapping="Wrap"/>
+                    <TextBlock x:Name="CloseInfo" 
+                               FontSize="12" 
+                               Foreground="#666" 
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

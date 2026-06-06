@@ -1,0 +1,26 @@
+<Window x:Class="EyePatcher.Views.FloatingBlinkWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Height="120" Width="300"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" Focusable="False"
+        IsHitTestVisible="False" Activated="FloatingBlinkWindow_Activated"
+        PreviewMouseDown="FloatingBlinkWindow_PreviewMouseDown"
+        PreviewMouseUp="FloatingBlinkWindow_PreviewMouseUp"
+        PreviewMouseLeftButtonDown="FloatingBlinkWindow_PreviewMouseLeftButtonDown"
+        PreviewMouseRightButtonDown="FloatingBlinkWindow_PreviewMouseRightButtonDown">
+    <Border x:Name="MainBorder" Background="#FFE8F5E9" BorderBrush="#FF4CAF50" 
+            BorderThickness="2" Padding="15">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0" Width="32" Height="32" Margin="0,0,10,0">
+                <Image x:Name="ResourceIcon" Width="32" Height="32"/>
+            </Grid>
+            <TextBlock Grid.Column="1" x:Name="MessageText" 
+                       FontSize="16" VerticalAlignment="Center" Foreground="#2E7D32"/>
+        </Grid>
+    </Border>
+</Window>

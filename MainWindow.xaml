@@ -1,0 +1,237 @@
+<Window x:Class="EyePatcher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Height="754" Width="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,15">
+            <Grid Width="48" Height="48" Margin="0,0,15,0">
+                <Image x:Name="ResourceIcon" Width="48" Height="48"/>
+            </Grid>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="TitleText" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                <TextBlock x:Name="SubtitleText" FontSize="14" Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" Padding="15" Margin="0,0,0,15" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="SmallBreakNowBtn" Grid.Column="0" Width="260" Height="50" Margin="0,0,5,0"
+                            Click="SmallBreakNowBtn_Click" Style="{StaticResource ButtonStyle}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Grid Width="24" Height="24" Margin="0,0,8,0">
+                                <Image x:Name="SmallBreakIcon" Width="24" Height="24"/>
+                            </Grid>
+                            <TextBlock x:Name="SmallBreakBtnText" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="LongBreakNowBtn" Grid.Column="1" Width="260" Height="50" Margin="5,0,0,0"
+                            Click="LongBreakNowBtn_Click" Style="{StaticResource AccentButtonStyle}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Grid Width="24" Height="24" Margin="0,0,8,0">
+                                <Image x:Name="LongBreakIcon" Width="24" Height="24"/>
+                            </Grid>
+                            <TextBlock x:Name="LongBreakBtnText" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <Grid Grid.Row="1" Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="CreateFloatingBtn" Grid.Column="0" Width="260" Height="50" Margin="0,0,5,0"
+                            Click="CreateFloatingBtn_Click" Style="{StaticResource ButtonStyle}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Grid Width="24" Height="24" Margin="0,0,8,0">
+                                <Image x:Name="CreateFloatingIcon" Width="24" Height="24"/>
+                            </Grid>
+                            <TextBlock x:Name="CreateFloatingBtnText" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="ClearFloatingBtn" Grid.Column="1" Width="260" Height="50" Margin="5,0,0,0"
+                            Click="ClearFloatingBtn_Click" Style="{StaticResource ButtonStyle}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Grid Width="24" Height="24" Margin="0,0,8,0">
+                                <Image x:Name="ClearFloatingIcon" Width="24" Height="24"/>
+                            </Grid>
+                            <TextBlock x:Name="ClearFloatingBtnText" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" Padding="15" Margin="0,0,0,15" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <ToggleButton x:Name="EyeProtectionToggle" Width="130" Height="70" 
+                            Style="{StaticResource ToggleButtonStyle}"
+                            Checked="EyeProtectionToggle_Checked" 
+                            Unchecked="EyeProtectionToggle_Unchecked">
+                    <StackPanel VerticalAlignment="Center">
+                        <Grid Width="32" Height="32" HorizontalAlignment="Center">
+                            <Image x:Name="MoonIcon" Width="32" Height="32"/>
+                        </Grid>
+                        <TextBlock x:Name="EyeProtectionText" Text="护眼色模式" FontSize="12" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </ToggleButton>
+                
+                <StackPanel Margin="20,0,0,0" Width="300">
+                    <Label x:Name="WarmthLabel" FontSize="12" Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                    <Slider x:Name="WarmthSlider" Minimum="10" Maximum="100" 
+                            ValueChanged="WarmthSlider_ValueChanged"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock x:Name="WarmthColdText" FontSize="10" Foreground="{DynamicResource SystemControlForegroundBaseLowBrush}"/>
+                        <TextBlock x:Name="WarmthValue" Width="40" TextAlignment="Center" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                        <TextBlock x:Name="WarmthWarmText" FontSize="10" Foreground="{DynamicResource SystemControlForegroundBaseLowBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="3" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" Padding="15" Margin="0,0,0,15" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="PauseBtn" Width="150" Height="45" Margin="0,0,10,0"
+                        Click="PauseBtn_Click" Style="{StaticResource AccentButtonStyle}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Grid Width="22" Height="22" Margin="0,0,8,0">
+                            <Image x:Name="PauseIcon" Width="22" Height="22"/>
+                        </Grid>
+                        <TextBlock x:Name="PauseBtnText" Text="暂停护眼" FontSize="14"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="StopBtn" Width="150" Height="45"
+                        Click="StopBtn_Click" Style="{StaticResource ButtonStyle}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Grid Width="22" Height="22" Margin="0,0,8,0">
+                            <Image x:Name="StopIcon" Width="22" Height="22"/>
+                        </Grid>
+                        <TextBlock x:Name="StopBtnText" FontSize="14"/>
+                    </StackPanel>
+                </Button>
+                <TextBlock x:Name="PauseInfoText" FontSize="12" 
+                           VerticalAlignment="Center" Margin="10,0,0,0" Foreground="{DynamicResource SystemControlForegroundAccentBrush}"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="4" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" Padding="15" Margin="0,0,0,15" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="1">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Grid Width="20" Height="20" Margin="0,0,5,0">
+                        <Image x:Name="StatIcon" Width="20" Height="20"/>
+                    </Grid>
+                    <Label x:Name="StatusTitleLabel" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                </StackPanel>
+                
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="0,5,0,5">
+                        <Grid Width="20" Height="20" Margin="0,0,5,0">
+                            <Image x:Name="ActiveTimeIcon" Width="20" Height="20"/>
+                        </Grid>
+                        <TextBlock x:Name="ActiveTimeLabel" Width="100" Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                        <TextBlock x:Name="ActiveTimeText" Width="80" FontWeight="Bold" Foreground="{DynamicResource SystemControlForegroundAccentBrush}"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="0,5,0,5">
+                        <Grid Width="20" Height="20" Margin="0,0,5,0">
+                            <Image x:Name="RunTimeIcon" Width="20" Height="20"/>
+                        </Grid>
+                        <TextBlock x:Name="RunTimeLabel" Width="100" Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                        <TextBlock x:Name="RunTimeText" Width="80" FontWeight="Bold" Foreground="{DynamicResource SystemAccentColorBrush}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="0,5,0,5">
+                        <Grid Width="20" Height="20" Margin="0,0,5,0">
+                            <Image x:Name="SmallBreakStatusIcon" Width="20" Height="20"/>
+                        </Grid>
+                        <TextBlock x:Name="SmallBreakLabel" Width="100" Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                        <TextBlock x:Name="SmallBreakStatus" Width="80" FontWeight="Bold" Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                        <TextBlock x:Name="SmallBreakCountdown" Text="" FontSize="11" Foreground="{DynamicResource SystemControlForegroundBaseLowBrush}"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="0,5,0,5">
+                        <Grid Width="20" Height="20" Margin="0,0,5,0">
+                            <Image x:Name="LongBreakStatusIcon" Width="20" Height="20"/>
+                        </Grid>
+                        <TextBlock x:Name="LongBreakLabel" Width="100" Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                        <TextBlock x:Name="LongBreakStatus" Width="80" FontWeight="Bold" Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                        <TextBlock x:Name="LongBreakCountdown" Text="" FontSize="11" Foreground="{DynamicResource SystemControlForegroundBaseLowBrush}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="0,5,0,5">
+                        <Grid Width="20" Height="20" Margin="0,0,5,0">
+                            <Image x:Name="PauseStatusIcon" Width="20" Height="20"/>
+                        </Grid>
+                        <TextBlock x:Name="PauseStatusLabel" Width="100" Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                        <TextBlock x:Name="PauseStatusText" Width="80" FontWeight="Bold" Foreground="{DynamicResource SystemControlForegroundAccentBrush}"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,5,0,5">
+                        <TextBlock x:Name="NextProbabilityLabel" Width="120" Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                        <TextBlock x:Name="NextProbabilityIncrease" Width="80" FontWeight="Bold" Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,15">
+            <Button x:Name="SettingsBtn" Width="140" Height="45" Margin="0,0,15,0"
+                    Click="SettingsBtn_Click" Style="{StaticResource AccentButtonStyle}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Grid Width="22" Height="22" Margin="0,0,8,0">
+                        <Image x:Name="SettingsIcon" Width="22" Height="22"/>
+                    </Grid>
+                    <TextBlock x:Name="SettingsBtnText" FontSize="14"/>
+                </StackPanel>
+            </Button>
+            <Button x:Name="MinimizeBtn" Width="140" Height="45"
+                    Click="MinimizeBtn_Click" Style="{StaticResource ButtonStyle}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Grid Width="22" Height="22" Margin="0,0,8,0">
+                        <Image x:Name="MinimizeIcon" Width="22" Height="22"/>
+                    </Grid>
+                    <TextBlock x:Name="MinimizeBtnText" FontSize="14"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Grid Width="20" Height="20" Margin="0,0,5,0">
+                <Image x:Name="BottomIcon" Width="20" Height="20"/>
+            </Grid>
+            <TextBlock x:Name="BottomText" FontSize="12" Foreground="{DynamicResource SystemControlForegroundBaseLowBrush}"/>
+        </StackPanel>
+    </Grid>
+</Window>
